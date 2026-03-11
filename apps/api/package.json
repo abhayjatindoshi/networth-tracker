@@ -1,0 +1,32 @@
+{
+  "name": "@myapp/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "lint": "echo 'no linter configured yet'",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.13.0",
+    "@myapp/auth": "workspace:*",
+    "@myapp/config": "workspace:*",
+    "@myapp/db": "workspace:*",
+    "@myapp/email": "workspace:*",
+    "@myapp/shared-types": "workspace:*",
+    "@myapp/utils": "workspace:*",
+    "hono": "^4.6.0",
+    "inngest": "^3.0.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^4.0.18"
+  }
+}

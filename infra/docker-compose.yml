@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: networth
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  inngest:
+    image: inngest/inngest:latest
+    restart: unless-stopped
+    ports:
+      - "8288:8288"
+    environment:
+      INNGEST_LOG_LEVEL: info
+
+volumes:
+  postgres_data:

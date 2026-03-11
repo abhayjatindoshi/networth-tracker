@@ -1,0 +1,23 @@
+{
+  "name": "post-edit-security",
+  "description": "Security checks to run after editing sensitive files",
+  "event": "onSave",
+  "pattern": ["**/auth/**", "**/middleware*", "**/api/**", "**/.env*"],
+  "steps": [
+    {
+      "name": "check-no-hardcoded-secrets",
+      "description": "Verify no API keys, passwords, or tokens are hardcoded in the file",
+      "prompt": "Scan this file for hardcoded secrets, API keys, passwords, tokens, or connection strings. Flag any string that looks like a real secret (not a placeholder or environment variable reference). Report findings or confirm the file is clean."
+    },
+    {
+      "name": "check-sql-injection",
+      "description": "Verify no raw string concatenation in database queries",
+      "prompt": "Check this file for SQL injection vulnerabilities: string concatenation in queries, template literals with user input in SQL, or any non-parameterized database queries. Report findings or confirm the file is clean."
+    },
+    {
+      "name": "check-tenant-isolation",
+      "description": "Verify data queries are scoped by tenant",
+      "prompt": "If this file contains data access queries, verify each query is scoped by tenant/workspace ID. Flag any query that accesses tenant-scoped data without filtering by the authenticated user's tenant. Report findings or confirm the file is clean."
+    }
+  ]
+}
